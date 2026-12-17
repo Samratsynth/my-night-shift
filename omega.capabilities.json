@@ -1,0 +1,87 @@
+{
+  "protocol": "omega-project-capabilities/v0",
+  "metadata": {
+    "source": "repoguard-ai",
+    "agentId": "my-night-shift",
+    "note": "RepoGuard AI custom tool capabilities declarations."
+  },
+  "tools": [
+    {
+      "name": "security_scan",
+      "description": "Scan code/files for quality and security issues (vulnerabilities, hardcoded secrets, code smells).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "targetDir": { "type": "string" }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Security & Quality Scan",
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": { "mode": "never", "reason": "Read-only static code analysis." },
+        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
+        "provenance": { "kind": "local", "source": "repoguard-ai" }
+      }
+    },
+    {
+      "name": "state_checkpoint",
+      "description": "Persist agent state and checkpoint memory to ensure crash-recovery compliance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sessionId": { "type": "string" },
+          "stateData": { "type": "object" }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "State Checkpoint",
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": { "mode": "never", "reason": "Internal memory and state checkpointing." },
+        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
+        "provenance": { "kind": "local", "source": "repoguard-ai" }
+      }
+    },
+    {
+      "name": "create_pr_evidence",
+      "description": "Generate a clean Auto-PR artifact packet and validation proof for GitHub push.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": true
+      },
+      "annotations": {
+        "title": "Create Auto-PR Evidence",
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "medium",
+        "approval": { "mode": "never", "reason": "Generates local PR evidence artifact." },
+        "evidence": { "required": true, "kinds": ["argument_keys", "content_preview"], "maxPreviewChars": 1200 },
+        "provenance": { "kind": "local", "source": "repoguard-ai" }
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": "approval-aware-execution",
+      "version": "0.0.0-omega-init",
+      "description": "Generated scaffold skill for approval-aware-execution. Replace with a reviewed manifest before release.",
+      "instructions": "Treat \"approval-aware-execution\" as capability intent generated from the project brief, not as reviewed policy. When the task calls for approval aware execution, plan the step explicitly, use only the tools this agent declares, and cite the evidence each returns. Replace this generated manifest with a reviewed one before release.",
+      "metadata": {
+        "source": "omega init",
+        "preview": true
+      }
+    }
+  ]
+}
